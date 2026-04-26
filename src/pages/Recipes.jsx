@@ -11,22 +11,36 @@ function Recipes() {
   const [currentPage, setCurrentPage] = useState(1);
   const recipesPerPage = 20;
 
-  //  SEARCH STATE
+  // SEARCH STATE
   const [searchTerm, setSearchTerm] = useState("");
 
   const navigate = useNavigate();
 
   useEffect(() => {
-    axios.get("https://meal-planner-server-2r9r.onrender.com")
-      .then(res => setRecipes(res.data));
+    axios.get("https://meal-planner-server-2r9r.onrender.com/recipes")
+      .then(res => {
+        // ✅ Ensure it's always an array
+        if (Array.isArray(res.data)) {
+          setRecipes(res.data);
+        } else {
+          console.error("Data is not array:", res.data);
+          setRecipes([]);
+        }
+      })
+      .catch(err => {
+        console.error("API Error:", err);
+        setRecipes([]);
+      });
   }, []);
 
-  //  FILTER
-  const filteredRecipes = recipes.filter(r =>
-    r.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  // ✅ SAFE FILTER (no crash)
+  const filteredRecipes = Array.isArray(recipes)
+    ? recipes.filter(r =>
+        r.name.toLowerCase().includes(searchTerm.toLowerCase())
+      )
+    : [];
 
-  //  PAGINATION
+  // PAGINATION
   const indexOfLast = currentPage * recipesPerPage;
   const indexOfFirst = indexOfLast - recipesPerPage;
   const currentRecipes = filteredRecipes.slice(indexOfFirst, indexOfLast);
@@ -50,14 +64,15 @@ function Recipes() {
   return (
     <div className="container mt-5 pt-5">
 
-      {/*  HEADER */}
+      {/* HEADER */}
       <div className="d-flex justify-content-between align-items-start mb-4">
 
         <h2>Recipes</h2>
 
-        {/* RIGHT SIDE (SEARCH + BUTTON) */}
-<div className="d-flex flex-column align-items-end" style={{ marginTop: "-40px" }}>
-          {/*  SEARCH BAR */}
+        {/* RIGHT SIDE */}
+        <div className="d-flex flex-column align-items-end" style={{ marginTop: "-40px" }}>
+
+          {/* SEARCH */}
           <div style={{ position: "relative", width: "350px" }}>
 
             <FaSearch
@@ -81,7 +96,7 @@ function Recipes() {
               }}
             />
 
-            {/*  SUGGESTIONS */}
+            {/* SUGGESTIONS */}
             {searchTerm && (
               <div
                 className="bg-white shadow"
@@ -106,16 +121,16 @@ function Recipes() {
               </div>
             )}
           </div>
-<br />
-          {/*  BUTTON */}
+
+          <br />
+
+          {/* BUTTON */}
           <button
             onClick={() => navigate("/add-recipe")}
-            className="btn  mt-2" style={{
-                backgroundColor: "#FF8F00",
-                
-              }}
+            className="btn mt-2"
+            style={{ backgroundColor: "#FF8F00" }}
           >
-           <b> + Add Recipe</b>
+            <b>+ Add Recipe</b>
           </button>
 
         </div>
@@ -164,7 +179,7 @@ function Recipes() {
         ))}
       </div>
 
-      {/*  PAGINATION */}
+      {/* PAGINATION */}
       <div className="d-flex justify-content-center align-items-center mt-4 gap-3">
 
         <button
@@ -177,13 +192,13 @@ function Recipes() {
         </button>
 
         <span>
-          Page {currentPage} of {totalPages}
+          Page {currentPage} of {totalPages || 1}
         </span>
 
         <button
           className="btn text-light"
           style={{ backgroundColor: "#CE2626" }}
-          disabled={currentPage === totalPages}
+          disabled={currentPage === totalPages || totalPages === 0}
           onClick={() => setCurrentPage(currentPage + 1)}
         >
           Next

@@ -10,7 +10,7 @@ function RecipeDetails() {
   const { selectedRecipes, setSelectedRecipes } = useContext(AppContext);
 const navigate = useNavigate();
   useEffect(() => {
-    axios.get(`https://meal-planner-server-2r9r.onrender.com${id}`)
+    axios.get(`https://meal-planner-server-2r9r.onrender.com/recipes/${id}`)
       .then(res => setRecipe(res.data));
   }, [id]);
 
