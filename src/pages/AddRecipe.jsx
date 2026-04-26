@@ -31,7 +31,7 @@ function AddRecipe() {
       benefits
     };
 
-    axios.post("http://localhost:3000/recipes", newRecipe)
+    axios.post("https://meal-planner-server-2r9r.onrender.com", newRecipe)
       .then(() => {
         alert("Recipe Added ✅");
         navigate("/recipes");
