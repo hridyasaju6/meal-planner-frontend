@@ -1,0 +1,118 @@
+*{
+  margin: 0px;
+  padding:0px ;
+  box-sizing: border-box;
+  font-family: "Alkatra", system-ui;
+}
+
+
+/* NAVBAR HOVER EFFECT */
+.nav-link {
+  position: relative;
+  padding: 6px 14px;
+  transition: color 0.4s ease;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Left & Right pink boxes */
+.nav-link::before,
+.nav-link::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: #08CB00;
+  z-index: -1;
+  transition: all 0.4s ease;
+}
+
+/* Start outside */
+.nav-link::before { left: -100%; }
+.nav-link::after { right: -100%; }
+
+/* Hover animation */
+.nav-link:hover::before { left: 0; }
+.nav-link:hover::after { right: 0; }
+
+/* Text color */
+.nav-link:hover {
+  color: white !important;
+}
+
+.view-btn:hover {
+  background-color: #06a800;
+}
+
+.bg-container {
+  min-height: calc(100vh - 120px);
+  width: 100%;
+  background-image: url("/page.png"); /* your bg */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Glass effect box */
+.center-box {
+  text-align: center;
+  color: #fff;
+  padding: 40px;
+  border-radius: 20px;
+
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(6px);
+
+  max-width: 500px;
+  width: 90%;
+}
+
+/* Title */
+.center-box h1 {
+  font-size: 90px;
+  margin: 0;
+  font-weight: 800;
+}
+
+/* Subtitle */
+.center-box h2 {
+  margin: 10px 0;
+  font-size: 26px;
+}
+
+/* Description */
+.center-box p {
+  font-size: 15px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+/* Button */
+.btn-home {
+  text-decoration: none;
+  padding: 10px 25px;
+  border-radius: 25px;
+ background-color: #06a800;  color: white;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-home:hover {
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .center-box h1 {
+    font-size: 60px;
+  }
+
+  .center-box h2 {
+    font-size: 20px;
+  }
+}
