@@ -112,7 +112,7 @@ function Grocery() {
 
       doc.setFont("helvetica", "italic");
       doc.setFontSize(10);
-      doc.text("✔ Plan smart, eat healthy!", pageWidth / 2, y, { align: "center" });
+      doc.text("Plan smart, Eat healthy with Meal Planner!", pageWidth / 2, y, { align: "center" });
 
       doc.save("Grocery_List.pdf");
     };
