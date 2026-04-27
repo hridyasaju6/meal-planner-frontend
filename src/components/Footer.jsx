@@ -6,7 +6,7 @@ import { FaEnvelope, FaPhone } from "react-icons/fa6";
 function Footer() {
   return (
     <footer
-      className="pt-5 pb-4 mt-5"
+      className="pt-5 pb-4 "
       style={{
         background: "linear-gradient(to right, #f8d7da, #f3c1c6)",
         color: "#1B0C0C"
